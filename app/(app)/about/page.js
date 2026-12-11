@@ -91,13 +91,26 @@ export default function About() {
               <div className="flex items-center gap-1.5 text-sm text-muted"><Code2 size={15} className="text-blue-600" />{DEV.role}</div>
             </div>
           </div>
-          <p className="mt-3 text-sm text-muted">Is software ko {DEV.name} ne design aur develop kiya hai. Frontend se le kar backend aur database tak poora project (Next.js + MongoDB) ek hi developer ne banaya hai.</p>
+          <p className="mt-3 text-sm text-muted">Is software ko {DEV.name} ne design aur develop kiya hai. Wo ek Full Stack Developer hain: frontend se le kar backend aur database tak poora project (Next.js + MongoDB) unhon ne khud banaya hai. Kisi naye software, website ya is app mein tabdeeli ke liye neeche diye gaye rabte istemal karein.</p>
 
           <div className="mt-4 divide-y divide-line/70 overflow-hidden rounded-xl border border-line/70">
             {skills.map(({ icon: Icon, t, d }) => (
               <div key={t} className="flex items-center gap-3 px-3 py-2.5">
                 <span className="inline-flex size-9 flex-none items-center justify-center rounded-lg bg-blue-600/10 text-blue-600"><Icon size={17} /></span>
                 <div className="min-w-0"><div className="text-sm font-semibold">{t}</div><div className="text-[13px] text-muted">{d}</div></div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            {[
+              DEV.whatsapp && { icon: MessageCircle, l: 'WhatsApp', v: DEV.whatsapp, cls: 'text-[#25D366] bg-[#25D366]/10' },
+              DEV.email && { icon: Mail, l: 'Email', v: DEV.email, cls: 'text-amber-500 bg-amber-500/10' },
+              { icon: Globe, l: 'Portfolio', v: DEV.portfolio.replace(/^https?:\/\//, '').replace(/\/$/, ''), cls: 'text-cyan-600 bg-cyan-600/10' },
+            ].filter(Boolean).map(({ icon: Icon, l, v, cls }) => (
+              <div key={l} className="flex min-w-0 items-center gap-3 rounded-xl border border-line/70 px-3 py-2.5">
+                <span className={'inline-flex size-9 flex-none items-center justify-center rounded-lg ' + cls}><Icon size={17} /></span>
+                <div className="min-w-0"><div className="text-xs text-muted">{l}</div><div className="truncate text-sm font-semibold select-all">{v}</div></div>
               </div>
             ))}
           </div>

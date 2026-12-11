@@ -257,7 +257,7 @@ export default function AppShell({ children }) {
       </aside>
 
       {/* ===== Content ===== */}
-      <div className={'relative mx-auto min-h-dvh w-full max-w-[560px] bg-app md:mx-0 md:ml-[88px] md:w-auto md:max-w-none lg:transition-[margin] lg:duration-300 ' + contentML}>
+      <div className={'relative mx-auto flex min-h-dvh w-full max-w-[560px] flex-col bg-app md:mx-0 md:ml-[88px] md:w-auto md:max-w-none lg:transition-[margin] lg:duration-300 ' + contentML}>
         <header className="sticky top-0 z-30 border-b border-line/80 bg-app/80 backdrop-blur-xl" style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
           <div className="flex h-16 items-center gap-3 px-4 md:px-6 lg:px-8">
             <button onClick={toggleSidebar} aria-label="Menu" className="btn-icon hidden size-11 !border-blue-600 !bg-blue-600 !text-white lg:inline-flex">
@@ -312,13 +312,13 @@ export default function AppShell({ children }) {
           </div>
         </motion.div>
 
-        <main className="px-4 pt-4 pb-36 md:px-6 md:pb-10 lg:mx-auto lg:max-w-[1400px] lg:px-8 lg:pt-6">
+        <main className="w-full flex-1 px-4 pt-4 pb-36 md:px-6 md:pb-10 lg:mx-auto lg:max-w-[1400px] lg:px-8 lg:pt-6">
           {mounted ? children : <ListSkeleton rows={4} h="h-28" />}
         </main>
 
-        <footer className="hidden items-center justify-between border-t border-line px-8 py-4 text-[13px] text-muted md:flex">
+        <footer className="mt-auto hidden flex-wrap items-center justify-between gap-2 border-t border-line px-8 py-4 text-[13px] text-muted md:flex">
           <span>&copy; {now ? now.getFullYear() : ''} The Harvard Academy. All rights reserved.</span>
-          <span>Version 2.0</span>
+          <span>Developed by <a href={DEV.portfolio} target="_blank" rel="noreferrer" className="font-semibold text-blue-600 hover:underline">{DEV.name}</a> · v2.0</span>
         </footer>
 
         {/* ===== Mobile: floating bottom tab bar ===== */}
